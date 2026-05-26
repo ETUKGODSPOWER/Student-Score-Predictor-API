@@ -13,9 +13,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get('/')
-def home():
-    return {'message': 'Student Predictor API is running'}
 
 app.include_router(predict_router, prefix="/V1")
 if __name__ == "__main__":

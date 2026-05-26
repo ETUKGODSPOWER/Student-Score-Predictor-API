@@ -2,6 +2,7 @@ from fastapi import APIRouter
 from app.schemas.student_schema import student_input
 import joblib
 import numpy as np
+import pandas as pd
 
 
 predict_router = APIRouter()
@@ -18,12 +19,10 @@ reverse_mapping = {
 
 
 @predict_router.get("/")
-
 def home():
     return{'message': {"Student Predictor API is running"}}
 
 @predict_router.post('/predict')
-
 def predict(data:student_input):
     features= np.array([[
         data.study_hours_per_day,
